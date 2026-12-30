@@ -1,0 +1,22 @@
+<!-- 1. Global Whitelist (/var/ossec/etc/ossec.conf) -->
+<global>
+  <white_list>127.0.0.1</white_list>
+  <white_list>^localhost.localdomain$</white_list>
+  <white_list>172.31.0.2</white_list>
+  <white_list>fd17:625c:f037:2::3</white_list>
+  <white_list><YOUR_PUBLIC_IP></white_list>
+</global>
+
+<!-- 2. Active Response Binding -->
+<active-response>
+  <command>firewall-drop</command>
+  <location>local</location>
+  <rules_id>100006</rules_id>
+  <timeout>180</timeout>
+</active-response>
+
+<!-- 3. Monitored Test Log -->
+<localfile>
+  <log_format>syslog</log_format>
+  <location>/var/log/test.log</location>
+</localfile>
